@@ -1,0 +1,198 @@
+/* --- DISEÑO TRANQUILO: SERENE HORIZON --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%);
+    --primary-color: #2c5282;
+    --accent-color: #234e52;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-main: #2d3748;
+    --text-muted: #4a5568;
+    --border-color: #cbd5e0;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.app-header {
+    text-align: center;
+    padding: 30px 20px 20px 20px;
+}
+
+.app-header h1 {
+    margin: 0 0 8px 0;
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.deployment-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.deployment-meta a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.tabs-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    background: white;
+    cursor: pointer;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.grid-layout {
+    display: block;
+}
+
+/* Fallback simple para simular dos columnas sin Flex/Grid puros rotos */
+.grid-layout::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.control-card {
+    width: 35%;
+    float: left;
+    margin-right: 3%;
+}
+
+.visual-area {
+    width: 62%;
+    float: left;
+}
+
+@media (max-width: 768px) {
+    .control-card, .visual-area {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+    }
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover { background: #2b6cb0; }
+
+.btn-pdf {
+    background: #edf2f7;
+    color: var(--primary-color);
+    border: 1px solid #cbd5e0;
+}
+.btn-pdf:hover { background: #e2e8f0; }
+
+/* CONTENEDORES EXTRAS */
+.metric-display {
+    background: #ebf8ff;
+    border: 1px solid #bee3f8;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.metric-label { font-size: 12px; color: #2b6cb0; font-weight: 600; }
+.metric-value { font-size: 30px; font-weight: 700; color: #2c5282; margin-top: 4px; }
+
+.chart-container {
+    position: relative;
+    height: 340px;
+    width: 100%;
+}
+
+.interpretation-text {
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.ai-log-card {
+    margin-top: 30px;
+    background: rgba(247, 250, 252, 0.9);
+}

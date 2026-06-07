@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuous Probability Suite (C8 & C9)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Continuous Probability Environment</h1>
+        <p>Global Economics — Grade 10 | Statistical Modeling Platform</p>
+        <p class="deployment-meta">
+            🌐 Deployed Page: <a href="https://your-username.github.io/probability-suite" target="_blank">https://your-username.github.io/probability-suite</a>
+        </p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab('c8-simulation')">🏔️ C8: Distribution Simulator</button>
+        <button class="tab-btn" onclick="switchTab('c9-fitting')">📈 C9: Data Fitting Engine</button>
+    </div>
+
+    <main class="main-content">
+        
+        <section id="c8-simulation" class="tab-panel active">
+            <div class="grid-layout">
+                <div class="card control-card">
+                    <h3>🛠️ Model Parameters & Config</h3>
+                    <div class="form-group">
+                        <label for="dist-type">Distribution Family</label>
+                        <select id="dist-type" onchange="updateDistFields(); updateSimulation();">
+                            <option value="uniform">Uniform Distribution</option>
+                            <option value="triangular">Triangular Distribution</option>
+                            <option value="linear">Linear (Increasing/Decreasing)</option>
+                            <option value="piecewise">Piecewise Uniform</option>
+                            <option value="normal">Normal (Gaussian)</option>
+                        </select>
+                    </div>
+
+                    <div id="dynamic-params-fields">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+                    
+                    <h3>🧮 Probability Bounds ($X$)</h3>
+                    <div class="form-group">
+                        <label for="prob-mode">Interval Type</label>
+                        <select id="prob-mode" onchange="updateProbFields(); updateSimulation();">
+                            <option value="less">P(X &lt; x)</option>
+                            <option value="greater">P(X &gt; x)</option>
+                            <option value="between">P(x1 &lt; X &lt; x2)</option>
+                        </select>
+                    </div>
+                    <div id="dynamic-prob-fields">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+                </div>
+
+                <div class="visual-area">
+                    <div class="card metric-card">
+                        <div class="metric-display">
+                            <div class="metric-label" id="metric-label-text">Calculated Probability P(X)</div>
+                            <div class="metric-value" id="probability-output">0.0000</div>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <h3>Probability Density Function (PDF) Visualization</h3>
+                        <div class="chart-container">
+                            <canvas id="simChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="c9-fitting" class="tab-panel">
+            <div class="grid-layout">
+                <div class="card control-card">
+                    <h3>📥 Empirical Data Integration</h3>
+                    <div class="form-group">
+                        <label for="data-input-mode">Data Source Mode</label>
+                        <select id="data-input-mode" onchange="toggleDataInputFields();">
+                            <option value="paste">Paste Raw Text / Values</option>
+                            <option value="file">Upload Structured File (.csv / .txt)</option>
+                        </select>
+                    </div>
+
+                    <div id="wrapper-paste-data" class="form-group">
+                        <label for="raw-data-input">Paste Values (Comma, space, or line separated)</label>
+                        <textarea id="raw-data-input" rows="8" placeholder="e.g., 12.4, 15.1, 14.8, 19.2, 11.5"></textarea>
+                    </div>
+
+                    <div id="wrapper-file-data" class="form-group" style="display:none;">
+                        <label for="file-data-input">Select CSV / TXT File</label>
+                        <input type="file" id="file-data-input" accept=".csv,.txt" />
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="processAndFitData()">⚡ Compute & Fit All Models</button>
+                </div>
+
+                <div class="visual-area">
+                    <div class="card chart-card">
+                        <h3>Empirical Histogram vs. Multi-Model Fitted PDFs</h3>
+                        <div class="chart-container">
+                            <canvas id="fitChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card interpretation-card">
+                        <h3>📋 Statistical Evaluation & Parameter Metrics</h3>
+                        <div id="fit-interpretation" class="interpretation-text" style="font-family: monospace; font-size: 13px; line-height: 1.4; max-height: 250px; overflow-y: auto; background: #f7fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                            Awaiting data integration to generate multi-model fitting report.
+                        </div>
+                        <button class="btn btn-pdf" style="margin-top: 15px;" onclick="exportFittingPDF()">📥 Download Fitting Report</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
